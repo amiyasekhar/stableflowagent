@@ -1,0 +1,20 @@
+I implemented a custom actor–critic agent in PyTorch to manage a
+synthetic stablecoin treasury across two venues with regime-switching yields,
+transfer fees, and stochastic prices. The agent decides when to rebalance
+between exchanges to maximize PnL under fee and churn penalties.
+
+I evaluated the learned policy against multiple heuristic baselines
+(hold, equal-split, naive yield-chasing, and an “all on A” strategy)
+across different regimes: base, high-fee, and short-horizon episodes.
+In the base regime, the RL policy is competitive with simple heuristics
+but underperforms an aggressive yield-chasing rule that has direct access
+to yield signals. Under a high-fee regime, however, the RL policy significantly
+outperforms the naive yield-chaser and matches the equal-split heuristic by
+learning to rebalance more conservatively. In short-horizon episodes, the
+RL policy outperforms hold/equal/naive strategies and comes close to the
+yield-chasing baseline.
+
+This forced me to think like a research engineer: design the environment and
+reward, build a robust training loop (advantage normalization, gradient clipping,
+entropy regularization), and critically compare RL policies to strong
+non-ML baselines instead of assuming the neural solution is always better.
